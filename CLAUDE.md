@@ -50,9 +50,23 @@ Public: https://github.com/abbylester1/credra (MIT). Commit messages carry no AI
 
 ## Status and next steps
 Done: contracts + tests, deploy + explorer verification, CRE workflow simulated against live testnet, evidence committed, web app (landing page, sign-in, business/investor/operator views, wallet names, audit timeline), official-USDT funding and repayment executed on testnet both by script (E2E-mw3ziwws-match, 60/54/6 USDT) and through the web app with Privy embedded wallets (INV-4HABX5, 20/18/2 USDT). All tx links are in evidence/whitechain-transactions.md. WHITECHAIN_FEEDBACK.md written.
-Pending: demo video. Optional: Arkiv track (not started; only worth it if its prize criteria are easy to meet).
+Also done (2026-11-09): investor marketplace seeded with realistic listings (2–3% discounts, `scripts/seed-marketplace.ts`, logged in evidence); verification chip shows "Approved/Rejected after review" when an operator resolved a manual review; wallet-load timeout notice; README uses the real logo.
+Pending: demo video. Known gaps: no overdue/default flow; all seeded listings share one business wallet; landing stats band shows small real totals. Optional: Arkiv track (not started; only worth it if its prize criteria are easy to meet).
+
+## Marketplace and seeding
+- Investors see only Eligible invoices, excluding `E2E-*` test runs and the superseded first seed (`SUPERSEDED` set in `apps/web/src/app/api/invoices/route.ts`). Onchain invoices cannot be deleted, so hide by number.
+- Seed against the hosted app: `set -a && . ./.env && set +a && cp scripts/seed-marketplace.ts apps/web/.seed-tmp.ts && cd apps/web && bun .seed-tmp.ts; rm -f .seed-tmp.ts` (run from `apps/web` so viem resolves; needs network). It writes the matching record to the app's simulated registry, so the local mock API is not needed. Keep discounts realistic (1–3% a month).
+- After any seed or onchain run, append the tx hashes to `evidence/whitechain-transactions.md`.
+
+## Pitch deck
+- 4-page grant/startup deck (ask: $100K, M1–M4 over 9–12 months) lives as a private claude.ai Slides artifact: https://claude.ai/artifact/U8THMfojo4JKvtQo5Uzo2y. Founder: Abhinav. Contact abbylester+credra@gmail.com.
+- Design rules for it are in `docs/pitch/deck-design-study.md` (git-excluded via `.git/info/exclude`; keep it out of the public repo).
+- Deck figures must come from real testnet runs and be labelled as such; no invented traction or market numbers.
 
 ## Web app notes
+- Hosted app: https://credra-seven.vercel.app (deploys from `main` in about a minute). Privy's allowed origins include the hosted domain only; `http://localhost:3000` must be added in the Privy dashboard before local sign-in works ("Origin not allowed").
+- Embedded wallets don't load in Claude's built-in browser pane; test signed-in views in Chrome.
+- Landing hero copy is "Capital on proof" (never "instant"); the hero mock carries an Illustrative tag. Investor overview shows return to due date with the annualised rate secondary.
 - Sign-in is Privy (email code, Google, wallet) with embedded wallets. Needs `NEXT_PUBLIC_PRIVY_APP_ID` in `apps/web/.env.local` (public id, gitignored). Without it the app falls back to a plain browser wallet. Google login must be enabled in the Privy dashboard (it was off by default).
 - Embedded wallets need testnet WBT for gas. Investors must be on the allowlist; an issuer cannot fund its own invoice in the UI.
 - Colour rule (DESIGN.md "Colour discipline"): warm neutrals, ink links, `verified` green only for verified signals, pine rare. Measure area by colour family before shipping visual changes.
