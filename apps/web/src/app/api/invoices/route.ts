@@ -120,6 +120,8 @@ export async function GET(req: Request) {
 		}),
 	)
 	const list = items.filter((x): x is NonNullable<typeof x> => x !== null)
+	// First seed run used unrealistic 7–10% discounts; superseded by the 2–3% listings and kept off the marketplace.
+	const SUPERSEDED = new Set(['VL-5BP4RA', 'NP-5BP4RB', 'SH-5BP4RC', 'BE-5BP4RD'])
 	// Investors see real listings only: end-to-end test runs (E2E-*) stay visible to their issuer and the operator.
-	return json(scope === 'marketplace' ? list.filter((i) => i.status === Status.Eligible && !/^E2E-/i.test(i.invoiceNumber)) : list)
+	return json(scope === 'marketplace' ? list.filter((i) => i.status === Status.Eligible && !/^E2E-/i.test(i.invoiceNumber) && !SUPERSEDED.has(i.invoiceNumber)) : list)
 }

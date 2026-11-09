@@ -23,6 +23,16 @@ export function SignInGate({ children, skeleton }: { children: (headers: Record<
 	const { address } = useAccount()
 	const signingRef = useRef(false)
 
+	// Signed in but the embedded wallet never arrived (strict browser privacy, blocked third-party storage):
+	// stop showing a silent skeleton after a while and say what to do.
+	const waitingForWallet = mode.privy && mode.authenticated && !isConnected
+	const [walletStalled, setWalletStalled] = useState(false)
+	useEffect(() => {
+		if (!waitingForWallet) { setWalletStalled(false); return }
+		const t = setTimeout(() => setWalletStalled(true), 12_000)
+		return () => clearTimeout(t)
+	}, [waitingForWallet])
+
 	useEffect(() => { setHeaders(null); setErr(null) }, [address])
 
 	// For Privy embedded wallets, sign silently as soon as the wallet is ready — no prompt needed.
@@ -54,6 +64,14 @@ export function SignInGate({ children, skeleton }: { children: (headers: Record<
 	if (!isConnected) {
 		// Privy user is authenticated but wallet is still pending — neutral skeleton.
 		if (mode.privy && mode.authenticated) {
+			if (walletStalled) {
+				return (
+					<InlineNotice tone="warn">
+						Your wallet didn’t load. Nothing was changed. Refresh the page; if it keeps happening, allow cookies for this site or try Chrome.{' '}
+						<button type="button" className="underline" onClick={() => window.location.reload()}>Refresh</button>
+					</InlineNotice>
+				)
+			}
 			return <>{skeleton ?? <div className="h-24 animate-pulse rounded-[14px] border border-hair bg-inset" />}</>
 		}
 		const inj = connectors[0]

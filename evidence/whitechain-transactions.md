@@ -78,3 +78,28 @@ Verification on the hosted build ran in process (`engine: in-process-rules`, `si
 | 7 | Business repays the full 10.00 USDT to the receivable holder | [0xa59add74aeaedb00afdc8daa2e6c496ea63be984328c918c73dc15b7a30b07a9](https://explorer.testnet.whitechain.io/tx/0xa59add74aeaedb00afdc8daa2e6c496ea63be984328c918c73dc15b7a30b07a9) |
 
 Final state: invoice status **Repaid** (6). The hosted stats endpoint then reported 4 invoices financed, 90 USDT, all repaid. Testnet only, no real funds.
+
+
+## Marketplace seed (hosted app, 2026-11-09)
+
+Seeded with `scripts/seed-marketplace.ts` against https://credra-seven.vercel.app so investors see realistic listings. All invoices are submitted by the throwaway business wallet `0x6D6d1739428A06e5A24056245A0bfBf50cC143C0` under demo company names; the external records are written to the app's **simulated** registry and verdicts are recorded by the application verifier wallet (in-process rules, not a CRE run). Test runs named `E2E-*` are hidden from the investor marketplace.
+
+First run (superseded: 7–10% discounts were unrealistic; hidden from the marketplace):
+
+| Invoice | Amount / financing (USDT) | Submit tx | Verdict |
+|---|---|---|---|
+| VL-5BP4RA | 20,000 / 18,000 | [0x2fa3f80d…551a](https://explorer.testnet.whitechain.io/tx/0x2fa3f80d4a876857603576b0e7a239c1f3b8a91edf52e246b3c89f62403a551a) | Eligible |
+| NP-5BP4RB | 25,000 / 23,000 | [0x8a74997e…6fed](https://explorer.testnet.whitechain.io/tx/0x8a74997e45b76e8ccdb0dcc4daadfc896655172c84e03c8a72db945d5d226fed) | Eligible |
+| SH-5BP4RC | 15,000 / 14,000 | [0xd81eb64f…78b8](https://explorer.testnet.whitechain.io/tx/0xd81eb64fdffc019c8f99b3e4e76a23e9635158b251f5b6a319770b27b76b78b8) | Eligible |
+| BE-5BP4RD | 30,000 / 27,000 | [0x5f2625f2…cddf](https://explorer.testnet.whitechain.io/tx/0x5f2625f2875fe21758ddca30dbe1c3e565d18b3d807c27fa49795828d770cddf) | Eligible |
+
+Second run (2–3% discounts over 30–75 days, live in the marketplace):
+
+| Invoice | Amount / financing (USDT) | Submit tx | Verdict |
+|---|---|---|---|
+| VL-63OQ7A | 20,000 / 19,500 | [0xd9ed1aad…aefa](https://explorer.testnet.whitechain.io/tx/0xd9ed1aad12028c978503aaab34215760e260c50f78011a815c4a814217daaefa) | Eligible |
+| NP-63OQ7B | 25,000 / 24,250 | [0x8be10c5e…c51b](https://explorer.testnet.whitechain.io/tx/0x8be10c5e8a65c47b8b8150e22304703e65c978ce11a2d0b25f17017631ccc51b) | Eligible |
+| SH-63OQ7C | 15,000 / 14,700 | [0xdaad27cc…08db](https://explorer.testnet.whitechain.io/tx/0xdaad27cc5426453083c09c264ce0adff80e8e49d5cb400bb72b88aa88b6a08db) | Eligible |
+| BE-63OQ7D | 30,000 / 29,100 | [0x9914648b…7c6b](https://explorer.testnet.whitechain.io/tx/0x9914648befcf8f1eac0b86a95989abccb1e15228c75214de7f73821c15a47c6b) | Manual review |
+
+`BE-63OQ7D` went to manual review under the simulated risk model, so it is not listed until an operator decides. Testnet only, no real funds.

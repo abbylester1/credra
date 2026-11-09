@@ -67,7 +67,7 @@ const INVOICES = [
     issuer: 'Vantage Logistics Pvt Ltd',
     buyer: 'Metro Distributors Ltd',
     amount: 20_000_000_000n,   // 20,000 USDT
-    financing: 18_000_000_000n, // 18,000 USDT
+    financing: 19_500_000_000n, // 19,500 USDT (2.5% over 45d)
     daysOut: 45,
   },
   {
@@ -75,7 +75,7 @@ const INVOICES = [
     issuer: 'Nexcore Pharma Ltd',
     buyer: 'Global Trade Partners',
     amount: 25_000_000_000n,
-    financing: 23_000_000_000n,
+    financing: 24_250_000_000n, // 3% over 60d
     daysOut: 60,
   },
   {
@@ -83,7 +83,7 @@ const INVOICES = [
     issuer: 'Summit Hardware Ltd',
     buyer: 'Pacific Retail Group',
     amount: 15_000_000_000n,
-    financing: 14_000_000_000n,
+    financing: 14_700_000_000n, // 2% over 30d
     daysOut: 30,
   },
   {
@@ -91,7 +91,7 @@ const INVOICES = [
     issuer: 'Brightfield Energy Ltd',
     buyer: 'Acme Corp',
     amount: 30_000_000_000n,
-    financing: 27_000_000_000n,
+    financing: 29_100_000_000n, // 3% over 75d
     daysOut: 75,
   },
 ]
