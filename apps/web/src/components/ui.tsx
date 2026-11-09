@@ -60,6 +60,8 @@ const VERDICT: Record<string, { label: string; fg: string; bg: string }> = {
 	REJECTED: { label: 'Failed', fg: 'text-s-reject', bg: 'bg-s-reject-soft' },
 	MANUAL_REVIEW: { label: 'Needs review', fg: 'text-s-review', bg: 'bg-s-review-soft' },
 	ERROR: { label: 'Could not complete', fg: 'text-s-review', bg: 'bg-s-review-soft' },
+	OPERATOR_APPROVED: { label: 'Approved after review', fg: 'text-verified', bg: 'bg-verified-soft' },
+	OPERATOR_REJECTED: { label: 'Rejected after review', fg: 'text-s-reject', bg: 'bg-s-reject-soft' },
 }
 export function VerdictChip({ verdict }: { verdict: string | null }) {
 	if (!verdict) return <span className="text-[13px] text-ink-3">Not run</span>

@@ -2,6 +2,16 @@ import 'server-only'
 import type { OnchainInvoice } from './chain'
 import type { InvoiceRow, RunRow } from './repo'
 
+/** The verdict to show: the chain is the source of truth. If an operator resolved a manual
+ *  review (or overrode a check), the onchain status no longer matches the workflow verdict. */
+function displayVerdict(status: number, verdict: string | null): string | null {
+	if (!verdict) return null
+	const cleared = status === 3 || status === 5 || status === 6 // Eligible, Funded, Repaid
+	if (cleared && verdict !== 'ELIGIBLE') return 'OPERATOR_APPROVED'
+	if (status === 4 && verdict !== 'REJECTED') return 'OPERATOR_REJECTED'
+	return verdict
+}
+
 export function summarize(row: InvoiceRow, chain: OnchainInvoice, run?: RunRow) {
 	return {
 		invoiceId: row.invoice_id,
@@ -17,7 +27,7 @@ export function summarize(row: InvoiceRow, chain: OnchainInvoice, run?: RunRow) 
 		status: chain.status, // from the chain
 		documentHash: chain.documentHash,
 		submitTx: row.submit_tx,
-		verdict: run?.verdict ?? null,
+		verdict: displayVerdict(Number(chain.status), run?.verdict ?? null),
 		grade: run?.risk_grade ?? null,
 		createdAt: row.created_at,
 	}

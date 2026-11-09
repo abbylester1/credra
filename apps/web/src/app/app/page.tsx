@@ -9,18 +9,19 @@ import { useRole } from '@/lib/useRole'
 
 const Metric = MetricCard
 
-/** Financing-weighted annualised discount yield and average days to due, across open invoices. */
+/** Financing-weighted return over the term, its annualised equivalent, and average days to due, across open invoices. */
 function yieldStats(items: InvoiceSummary[]) {
 	const now = Date.now() / 1000
-	let w = 0, ret = 0, days = 0
+	let w = 0, simple = 0, apr = 0, days = 0
 	for (const i of items) {
 		const fin = Number(i.financingAmount), amt = Number(i.amount)
 		const d = (i.dueDate - now) / 86400
-		if (fin <= 0 || d < 1) continue // overdue or same-day invoices would distort an annualised figure
-		w += fin; ret += fin * ((amt - fin) / fin) * (365 / d); days += fin * d
+		if (fin <= 0 || d < 1) continue // overdue or same-day invoices would distort the figures
+		const r = (amt - fin) / fin
+		w += fin; simple += fin * r; apr += fin * r * (365 / d); days += fin * d
 	}
-	if (!w) return { apr: '—', tenor: '—' }
-	return { apr: `${((ret / w) * 100).toFixed(1)}%`, tenor: `${Math.round(days / w)}d` }
+	if (!w) return { ret: '—', apr: '', tenor: '—' }
+	return { ret: `${((simple / w) * 100).toFixed(1)}%`, apr: `≈ ${((apr / w) * 100).toFixed(0)}% a year`, tenor: `${Math.round(days / w)}d` }
 }
 const Count = ({ n }: { n: number }) => <span className="num text-[32px] font-medium leading-none">{n}</span>
 
@@ -43,7 +44,7 @@ function Overview({ scope, role, headers }: { scope: Scope; role: string; header
 				? [
 						['Open for funding', <Count key="a" n={items.length} />],
 						['Available financing', <Amount key="b" value={sum(() => true, (i) => i.financingAmount)} figure />],
-						['Avg. annualised yield', <span key="c" className="num text-[32px] font-medium leading-none text-verified">{yieldStats(items).apr}</span>],
+						['Avg. return to due date', <span key="c" className="flex items-baseline gap-2"><span className="num text-[32px] font-medium leading-none text-verified">{yieldStats(items).ret}</span><span className="text-[12px] text-ink-3">{yieldStats(items).apr}</span></span>],
 						['Avg. tenor', <span key="d" className="num text-[32px] font-medium leading-none">{yieldStats(items).tenor}</span>],
 					]
 				: [
@@ -59,7 +60,7 @@ function Overview({ scope, role, headers }: { scope: Scope; role: string; header
 				{metrics.map(([l, v], i) => <Metric key={l as string} label={l as string} i={i}>{v}</Metric>)}
 			</div>
 			{role === 'investor' && (
-				<p className="mt-3 text-[13px] text-ink-3">Yield assumes the payer repays in full on the due date. Repayment is not guaranteed and defaults are not enforced onchain in this testnet MVP; the receivable token is your claim.</p>
+				<p className="mt-3 text-[13px] text-ink-3">Returns assume the payer repays in full on the due date. Repayment is not guaranteed and defaults are not enforced onchain in this testnet MVP; the receivable token is your claim.</p>
 			)}
 			<div className="mt-6 grid gap-4 rounded-[20px] border border-hair bg-inset p-4 md:p-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
 				<Activity items={items} label={role === 'investor' ? 'Available invoices' : undefined} />

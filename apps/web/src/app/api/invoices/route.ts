@@ -120,5 +120,6 @@ export async function GET(req: Request) {
 		}),
 	)
 	const list = items.filter((x): x is NonNullable<typeof x> => x !== null)
-	return json(scope === 'marketplace' ? list.filter((i) => i.status === Status.Eligible) : list)
+	// Investors see real listings only: end-to-end test runs (E2E-*) stay visible to their issuer and the operator.
+	return json(scope === 'marketplace' ? list.filter((i) => i.status === Status.Eligible && !/^E2E-/i.test(i.invoiceNumber)) : list)
 }

@@ -74,7 +74,7 @@ export function Activity({ items, label }: { items: InvoiceSummary[]; label?: st
 							<Link href={`/app/invoices/${i.invoiceId}`} className="flex items-center justify-between gap-4 px-6 py-3 hover:bg-canvas">
 								<div className="min-w-0">
 									<p className="truncate text-[14px] font-medium">{i.issuerName}</p>
-									<p className="num text-[12px] text-ink-3">{i.invoiceNumber} · {statusLabel(i.status)} · {fmtDate(i.createdAt)}</p>
+									<p className="num text-[12px] text-ink-3">{i.invoiceNumber} · {statusLabel(i.status)} · Due {fmtDate(i.dueDate)}</p>
 								</div>
 								<div className="flex items-center gap-4"><Amount value={i.amount} /><StatusChip status={i.status} /></div>
 							</Link>
