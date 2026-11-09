@@ -1,6 +1,11 @@
 <div align="center">
 
-<img src="docs/images/banner.svg" alt="Credra: trust-backed financing infrastructure" width="100%" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/logo-white.png" />
+  <img src="docs/images/logo.png" alt="Credra" width="360" />
+</picture>
+
+<p><em>Trust-backed financing infrastructure</em></p>
 
 <br />
 
