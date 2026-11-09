@@ -59,7 +59,7 @@ Pending: demo video. Known gaps: no overdue/default flow; all seeded listings sh
 - After any seed or onchain run, append the tx hashes to `evidence/whitechain-transactions.md`.
 
 ## Pitch deck
-- 4-page grant/startup deck (ask: $100K, M1–M4 over 9–12 months) lives as a private claude.ai Slides artifact: https://claude.ai/artifact/U8THMfojo4JKvtQo5Uzo2y. Founder: Abhinav. Contact abbylester+credra@gmail.com.
+- 4-page grant/startup deck (ask: $100K, M1–M4 over 9–12 months) lives as a private claude.ai Slides artifact: https://claude.ai/artifact/U8THMfojo4JKvtQo5Uzo2y. Founder: Abhinav.
 - Design rules for it are in `docs/pitch/deck-design-study.md` (git-excluded via `.git/info/exclude`; keep it out of the public repo).
 - Deck figures must come from real testnet runs and be labelled as such; no invented traction or market numbers.
 
