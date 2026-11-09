@@ -3,7 +3,6 @@
  * Seeds the investor marketplace with varied ELIGIBLE invoices.
  *
  * Requirements:
- *   - Mock API running: cd apps/mock-registry && bun server.ts   (port 8787)
  *   - Env loaded:       set -a && . ./.env && set +a
  *
  * Run from the repo root:
@@ -28,7 +27,6 @@ import { privateKeyToAccount } from 'viem/accounts'
 const RPC = process.env.WHITECHAIN_RPC ?? 'https://rpc.testnet.whitechain.io'
 const REGISTRY = (process.env.REGISTRY ?? '0xc11162A72F388Efb6Ddd0B73Eea578598d733122') as Hex
 const APP_URL = (process.env.APP_URL ?? 'https://credra-seven.vercel.app').replace(/\/$/, '')
-const MOCK_API = (process.env.API ?? 'http://localhost:8787').replace(/\/$/, '')
 
 const BIZ_KEY = process.env.PRIVATE_KEY_BUSINESS
 if (!BIZ_KEY) throw new Error('PRIVATE_KEY_BUSINESS not set — load .env first')
@@ -101,7 +99,7 @@ const INVOICES = [
 // ── main ──────────────────────────────────────────────────────────────────────
 console.log(`\nSeeding marketplace for ${account.address}`)
 console.log(`  app: ${APP_URL}`)
-console.log(`  mock api: ${MOCK_API}\n`)
+console.log()
 
 for (const inv of INVOICES) {
   const dueTs = Math.floor(Date.now() / 1000) + inv.daysOut * 86_400
@@ -138,24 +136,6 @@ for (const inv of INVOICES) {
     continue
   }
 
-  // 2. Seed mock external API
-  try {
-    const r = await fetch(`${MOCK_API}/admin/invoices`, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({
-        invoiceNumber: inv.number, issuerName: inv.issuer,
-        issuerWallet: account.address, buyerName: inv.buyer,
-        buyerRef, amount: String(inv.amount), dueDate: dueTs,
-        documentHash: docHash, status: 'valid',
-      }),
-    })
-    if (!r.ok) console.warn(`  ⚠ mock API ${r.status} — verify may fail`)
-    else console.log(`  ✓ mock API`)
-  } catch {
-    console.warn(`  ⚠ mock API unreachable — verify may fail`)
-  }
-
   // 3. Save to backend
   const fd = new FormData()
   fd.set('invoiceNumber', inv.number)
@@ -178,6 +158,13 @@ for (const inv of INVOICES) {
     continue
   }
   console.log(`  ✓ saved to backend`)
+
+  // Write the matching record into the app's SIMULATED external registry (works on hosted and local).
+  const erp = await fetch(`${APP_URL}/api/operator/simulated-erp`, {
+    method: 'POST', headers: { ...(await headers()), 'content-type': 'application/json' },
+    body: JSON.stringify({ invoiceNumber: inv.number, scenario: 'match' }),
+  })
+  console.log(erp.ok ? `  ✓ simulated registry record` : `  ⚠ simulated registry ${erp.status}`)
 
   // 4. Verify (runs CRE rules against mock API, records verdict onchain)
   const verRes = await fetch(`${APP_URL}/api/invoices/${id}/verify`, {
