@@ -169,7 +169,7 @@ export function Process() {
 							)
 						})}
 					</ol>
-					<div className="dotgrid flex min-h-[420px] items-center justify-center rounded-[20px] border border-hair bg-inset p-6 md:p-10">
+					<div className="flex min-h-[420px] items-center justify-center rounded-[20px] border border-hair bg-inset p-6 md:p-10">
 						<View key={`${active}-${ticks}`} />
 					</div>
 				</div>

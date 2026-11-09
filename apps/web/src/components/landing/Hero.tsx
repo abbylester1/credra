@@ -28,7 +28,7 @@ function AppWindow() {
 				<div className="flex items-center gap-2 border-b border-hair bg-canvas px-4 py-2.5">
 					<span className="h-2.5 w-2.5 rounded-full bg-hair" /><span className="h-2.5 w-2.5 rounded-full bg-hair" /><span className="h-2.5 w-2.5 rounded-full bg-hair" />
 					<span className="mx-auto font-mono text-[11px] text-ink-3">credra / invoices / INV-1001</span>
-					<span className="w-10" />
+					<span className="rounded-chip border border-dashed border-s-review px-1.5 font-mono text-[10px] uppercase text-s-review">Illustrative</span>
 				</div>
 				<div className="grid md:grid-cols-[200px_1fr]">
 					{/* list */}
@@ -140,7 +140,7 @@ export function Hero() {
 					</span>
 				</div>
 				<h1 className="max-w-[760px] text-[38px] font-medium leading-[1.08] tracking-[-0.03em] text-ink md:text-[56px]">
-					Verified invoices.<br className="hidden md:block" /> <span className="text-ink-3">Instant capital.</span>
+					Verified invoices.<br className="hidden md:block" /> <span className="text-ink-3">Capital on proof.</span>
 				</h1>
 				<p className="mt-5 max-w-[560px] text-[17px] leading-[1.55] text-ink-2 md:text-[20px]">
 					Submit, verify and fund invoices in USDT. Every step onchain.

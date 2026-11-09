@@ -23,12 +23,13 @@ export function useInView<T extends Element>(threshold = 0.2) {
 }
 
 export function Reveal({ children, className = '', delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
-	const [ref, seen] = useInView<HTMLDivElement>(0.12)
+	// Fast and short so a section is never seen half-faded mid-scroll.
+	const [ref, seen] = useInView<HTMLDivElement>(0.01)
 	return (
 		<div
 			ref={ref}
-			style={{ transitionDelay: `${delay}ms` }}
-			className={`transition-all duration-700 ease-out ${seen ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'} ${className}`}
+			style={{ transitionDelay: `${Math.min(delay, 60)}ms` }}
+			className={`transition-[opacity,transform] duration-200 ease-out ${seen ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-0'} ${className}`}
 		>
 			{children}
 		</div>
@@ -70,12 +71,11 @@ export function Eyebrow({ children }: { children: React.ReactNode }) {
 	return <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.06em] text-ink-3">{children}</p>
 }
 
-/** Ramp-style two-tone heading: ink first half, grey second half. */
+/** Section heading, single tone. The two-tone device is reserved for the hero. */
 export function Heading({ lead, rest, className = '' }: { lead: string; rest?: string; className?: string }) {
 	return (
 		<h2 className={`text-[32px] font-semibold leading-[1.1] tracking-[-0.025em] text-ink md:text-[48px] ${className}`}>
-			{lead}{' '}
-			{rest && <span className="text-ink-3">{rest}</span>}
+			{lead}{rest ? ` ${rest}` : ''}
 		</h2>
 	)
 }

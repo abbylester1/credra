@@ -14,7 +14,7 @@ function Card({ href, title, rest, className = '', children }: { href: string; t
 		<article className={`group relative flex flex-col overflow-hidden rounded-[20px] border border-hair bg-inset transition-shadow duration-300 hover:shadow-[0_18px_40px_-24px_rgba(18,17,15,0.35)] ${className}`}>
 			<div className="flex items-start justify-between gap-4 p-7 pb-0">
 				<h3 className="max-w-[360px] text-[22px] font-semibold leading-[1.2] tracking-[-0.02em] text-ink md:text-[24px]">
-					{title} <span className="text-ink-3">{rest}</span>
+					{title} {rest}
 				</h3>
 				<a
 					href={href}

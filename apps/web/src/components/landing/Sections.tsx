@@ -57,7 +57,7 @@ function Row({ id, eyebrow, lead, rest, body, bullets, flip, children }: { id?: 
 						</ul>
 					)}
 				</div>
-				<div className={`dotgrid rounded-[20px] border border-hair bg-inset p-4 md:p-8 ${flip ? 'md:order-1' : ''}`}>{children}</div>
+				<div className={`rounded-[20px] border border-hair bg-inset p-4 md:p-8 ${flip ? 'md:order-1' : ''}`}>{children}</div>
 			</div>
 		</Reveal>
 	)
