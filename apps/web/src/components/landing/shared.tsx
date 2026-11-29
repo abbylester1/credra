@@ -68,13 +68,13 @@ export function CountUp({ to, className = '' }: { to: number; className?: string
 /* ─── type ─── */
 
 export function Eyebrow({ children }: { children: React.ReactNode }) {
-	return <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.06em] text-ink-3">{children}</p>
+	return <p className="mb-3 font-mono text-[12px] text-ink-3">{children}</p>
 }
 
 /** Section heading, single tone. The two-tone device is reserved for the hero. */
 export function Heading({ lead, rest, className = '' }: { lead: string; rest?: string; className?: string }) {
 	return (
-		<h2 className={`text-[32px] font-semibold leading-[1.1] tracking-[-0.025em] text-ink md:text-[48px] ${className}`}>
+		<h2 className={`text-[32px] font-medium leading-[1.1] tracking-[-0.025em] text-ink md:text-[48px] ${className}`}>
 			{lead}{rest ? ` ${rest}` : ''}
 		</h2>
 	)
@@ -101,7 +101,7 @@ export function Tick({ on, className = '' }: { on: boolean; className?: string }
 	return (
 		<span
 			aria-hidden
-			className={`flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full transition-all duration-300 ${on ? 'scale-100 bg-verified text-white' : 'scale-90 bg-inset text-transparent'} ${className}`}
+			className={`flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full transition-[color,background-color,border-color,box-shadow,opacity,translate,scale] duration-300 ${on ? 'scale-100 bg-verified text-white' : 'scale-90 bg-inset text-transparent'} ${className}`}
 		>
 			<svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M2 5.2l2 2 4-4.4" /></svg>
 		</span>

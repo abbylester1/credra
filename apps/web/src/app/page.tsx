@@ -41,7 +41,7 @@ function Nav() {
 	]
 	return (
 		<nav
-			className={`sticky top-0 inset-x-0 z-50 h-[72px] flex items-center transition-all duration-150 ${scrolled ? 'bg-canvas/95 backdrop-blur-sm border-b border-hair' : 'bg-canvas'}`}
+			className={`sticky top-0 inset-x-0 z-50 h-[72px] flex items-center transition-[color,background-color,border-color,box-shadow,opacity,translate,scale] duration-150 ${scrolled ? 'bg-canvas/95 backdrop-blur-sm border-b border-hair' : 'bg-canvas'}`}
 		>
 			<div className="w-full max-w-[1200px] mx-auto px-5 md:px-8 flex items-center justify-between">
 				<Logo />
@@ -112,7 +112,7 @@ function Footer() {
 						</p>
 					</div>
 					<div>
-						<p className="text-[12px] font-mono uppercase tracking-[0.06em] text-ink-3 mb-3">Product</p>
+						<p className="text-[12px] font-mono text-ink-3 mb-3">Product</p>
 						<div className="space-y-2">
 							<a href="#process" className="block text-[14px] text-ink-2 hover:text-ink transition-colors">How it works</a>
 							<a href="#businesses" className="block text-[14px] text-ink-2 hover:text-ink transition-colors">For businesses</a>
@@ -121,7 +121,7 @@ function Footer() {
 						</div>
 					</div>
 					<div>
-						<p className="text-[12px] font-mono uppercase tracking-[0.06em] text-ink-3 mb-3">Resources</p>
+						<p className="text-[12px] font-mono text-ink-3 mb-3">Resources</p>
 						<div className="space-y-2">
 							<Link href="/app" className="block text-[14px] text-ink-2 hover:text-ink transition-colors">Launch app</Link>
 							<a
@@ -143,7 +143,7 @@ function Footer() {
 						</div>
 					</div>
 					<div>
-						<p className="text-[12px] font-mono uppercase tracking-[0.06em] text-ink-3 mb-3">Built at</p>
+						<p className="text-[12px] font-mono text-ink-3 mb-3">Built at</p>
 						<div className="space-y-2">
 							<p className="text-[14px] text-ink-2">ETHGlobal Mumbai 2026</p>
 							<p className="text-[14px] text-ink-2">Whitechain · Chainlink CRE</p>

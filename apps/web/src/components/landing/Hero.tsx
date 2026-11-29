@@ -27,13 +27,13 @@ function AppWindow() {
 				{/* window chrome */}
 				<div className="flex items-center gap-2 border-b border-hair bg-canvas px-4 py-2.5">
 					<span className="h-2.5 w-2.5 rounded-full bg-hair" /><span className="h-2.5 w-2.5 rounded-full bg-hair" /><span className="h-2.5 w-2.5 rounded-full bg-hair" />
-					<span className="mx-auto font-mono text-[11px] text-ink-3">credra / invoices / INV-1001</span>
-					<span className="rounded-chip border border-dashed border-s-review px-1.5 font-mono text-[10px] uppercase text-s-review">Illustrative</span>
+					<span className="mx-auto truncate font-mono text-[11px] text-ink-3">credra / invoices / INV-1001</span>
+					<span className="rounded-chip border border-dashed border-s-review px-1.5 font-mono text-[11px] text-s-review">Illustrative</span>
 				</div>
 				<div className="grid md:grid-cols-[200px_1fr]">
 					{/* list */}
 					<div className="hidden border-r border-hair bg-canvas/60 p-3 md:block">
-						<p className="label mb-2 px-1">Invoices</p>
+						<p className="font-mono text-[12px] text-ink-3 mb-2 px-1">Invoices</p>
 						{[
 							['Acme Corp', 'INV-1001', verdict ? 'accent' : 'review', verdict ? 'Eligible' : 'Under review'],
 							['Northwind Ltd', 'INV-1002', 'review', 'Under review'],
@@ -41,7 +41,7 @@ function AppWindow() {
 						].map(([name, id, tone, label], i) => (
 							<div key={id} className={`mb-1.5 rounded-ctl border p-2.5 transition-colors ${i === 0 ? 'border-hair bg-card' : 'border-transparent'}`}>
 								<p className="text-[13px] font-medium text-ink">{name}</p>
-								<p className="mb-1.5 font-mono text-[10px] text-ink-3">{id}</p>
+								<p className="mb-1.5 font-mono text-[11px] text-ink-3">{id}</p>
 								<Chip tone={tone as 'accent'}>{label}</Chip>
 							</div>
 						))}
@@ -50,7 +50,7 @@ function AppWindow() {
 					<div className="p-5 md:p-6">
 						<div className="flex flex-wrap items-start justify-between gap-3">
 							<div>
-								<p className="label">Invoice · Acme Corp</p>
+								<p className="font-mono text-[12px] text-ink-3">Invoice · Acme Corp</p>
 								<p className="mt-1.5 font-mono text-[28px] font-medium leading-none tracking-[-0.01em] text-ink md:text-[34px]">
 									50,000.00 <span className="text-[12px] text-ink-3">USDT</span>
 								</p>
@@ -63,13 +63,13 @@ function AppWindow() {
 						</div>
 
 						<div className="mt-5 rounded-ctl border border-hair">
-							<div className="grid grid-cols-[1.2fr_1fr_1fr_20px] gap-3 border-b border-hair px-3 py-2 text-[11px] text-ink-3">
-								<span>Check</span><span>Onchain</span><span>External record</span><span />
+							<div className="grid grid-cols-[1.2fr_1fr_20px] sm:grid-cols-[1.2fr_1fr_1fr_20px] gap-3 border-b border-hair px-3 py-2 text-[11px] text-ink-3">
+								<span>Check</span><span className="hidden sm:block">Onchain</span><span>External record</span><span />
 							</div>
 							{CHECKS.map(([k, a, b], i) => (
-								<div key={k} className="grid grid-cols-[1.2fr_1fr_1fr_20px] items-center gap-3 border-b border-hair px-3 py-2 text-[12px] last:border-0">
+								<div key={k} className="grid grid-cols-[1.2fr_1fr_20px] sm:grid-cols-[1.2fr_1fr_1fr_20px] items-center gap-3 border-b border-hair px-3 py-2 text-[12px] last:border-0">
 									<span className="text-ink-2">{k}</span>
-									<Mono className="text-ink">{a}</Mono>
+									<Mono className="hidden text-ink sm:block">{a}</Mono>
 									<Mono className={`transition-opacity duration-300 ${i < done ? 'text-ink opacity-100' : 'opacity-20'}`}>{i < done ? b : '···'}</Mono>
 									<Tick on={i < done} />
 								</div>
@@ -85,8 +85,9 @@ function AppWindow() {
 							))}
 						</div>
 						<div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-ctl bg-inset px-3 py-2 font-mono text-[11px] text-ink-2">
-							<span className="rounded-chip border border-dashed border-s-review px-1.5 text-[10px] uppercase text-s-review">Simulated</span>
+							<span className="rounded-chip border border-dashed border-s-review px-1.5 text-[11px] text-s-review">Simulated</span>
 							<span>Verifier wallet</span>
+								<a href={`${EXPLORER}/tx/${TX.repay}`} target="_blank" rel="noreferrer" className="ml-auto inline-flex items-center gap-1 text-accent">View a settled invoice <ExternalArrow /></a>
 						</div>
 					</div>
 				</div>
@@ -132,13 +133,6 @@ export function Hero() {
 	return (
 		<section>
 			<div className="mx-auto max-w-[1200px] px-5 pb-6 pt-14 md:px-8 md:pt-20">
-				<div className="mb-6 flex flex-wrap items-center gap-3">
-					<span className="font-mono text-[11px] uppercase tracking-[0.06em] text-ink-3">Live on Whitechain Sepolia</span>
-					<span className="inline-flex items-center gap-2 rounded-chip bg-card px-2.5 py-1 font-mono text-[12px] text-ink ring-1 ring-hair">
-						<span className="h-2 w-2 rounded-full bg-verified" />
-						block {block ? block.toLocaleString('en-US') : '···'}
-					</span>
-				</div>
 				<h1 className="max-w-[760px] text-[38px] font-medium leading-[1.08] tracking-[-0.03em] text-ink md:text-[56px]">
 					Verified invoices.<br className="hidden md:block" /> <span className="text-ink-3">Capital on proof.</span>
 				</h1>
@@ -146,23 +140,24 @@ export function Hero() {
 					Submit, verify and fund invoices in USDT. Every step onchain.
 				</p>
 				<div className="mt-8 flex flex-wrap items-center gap-3">
-					<Link href="/app" className="group inline-flex h-12 items-center gap-2 whitespace-nowrap rounded-ctl bg-pine px-5 text-[14px] font-semibold text-white transition-colors hover:bg-pine-hover">
+					<Link href="/app" className="group inline-flex h-12 items-center gap-2 whitespace-nowrap rounded-ctl bg-pine px-5 text-[14px] font-medium text-white transition-colors hover:bg-pine-hover">
 						Launch app
 						<span className="transition-transform group-hover:translate-x-0.5" aria-hidden>→</span>
 					</Link>
 					<a href="#process" className="inline-flex h-12 items-center rounded-ctl bg-inset px-5 text-[14px] font-medium text-ink transition-colors hover:bg-hair">
 						See how it works
 					</a>
-					<a href={`${EXPLORER}/tx/${TX.repay}`} target="_blank" rel="noreferrer" className="inline-flex h-12 items-center gap-1.5 px-2 text-[14px] text-accent hover:underline">
-						View a settled invoice <ExternalArrow />
-					</a>
 				</div>
+				<p className="mt-5 flex items-center gap-2 font-mono text-[12px] text-ink-3">
+					<span className="h-2 w-2 rounded-full bg-verified" />
+					Whitechain Sepolia · block {block ? block.toLocaleString('en-US') : '···'}
+				</p>
 			</div>
 
-			{/* stage — on phones the window keeps its real proportions and bleeds off the right (Privy-style), rather than cramming the table into ~340px */}
+			{/* stage: on phones the table drops the onchain column so it fits */}
 			<div className="mx-auto max-w-[1200px] px-5 pb-10 md:px-8 md:pb-16">
-				<div className="dotgrid relative overflow-hidden rounded-[20px] border border-hair bg-inset px-4 pb-14 pt-10 md:px-14 md:pb-24 md:pt-16">
-					<div className="w-[540px] max-w-none md:mx-auto md:w-auto md:max-w-[920px]"><AppWindow /></div>
+				<div className="relative overflow-hidden rounded-[20px] border border-hair bg-inset px-3 py-3 md:px-14 md:pb-24 md:pt-16">
+					<div className="md:mx-auto md:max-w-[920px]"><AppWindow /></div>
 				</div>
 			</div>
 		</section>
@@ -174,13 +169,10 @@ type Fact = { v: string; k: string }
 type Stats = { financedCount: number; financedUsdt: number; repaidCount: number; defaultedCount: number; avgReturnPct: number | null }
 
 function toFacts(s: Stats): Fact[] {
-	const resolved = s.repaidCount + s.defaultedCount
-	const pct = (n: number) => `${Math.round(n * 10) / 10}%`
 	return [
-		{ v: String(s.financedCount), k: 'Invoices financed' },
-		{ v: s.financedUsdt.toLocaleString('en-US', { maximumFractionDigits: 2 }), k: 'USDT paid to businesses' },
-		{ v: resolved ? pct((s.repaidCount / resolved) * 100) : '\u2014', k: 'Repaid in full' },
-		{ v: s.avgReturnPct === null ? '\u2014' : pct(s.avgReturnPct), k: 'Average investor return' },
+		{ v: String(s.financedCount), k: 'Test invoices financed' },
+		{ v: s.financedUsdt.toLocaleString('en-US', { maximumFractionDigits: 2 }), k: 'Test USDT paid to businesses' },
+		{ v: String(s.repaidCount), k: 'Test invoices repaid' },
 	]
 }
 
@@ -193,11 +185,11 @@ export function StatsBand() {
 	}, [])
 	const failed = facts !== null && facts.length === 0
 	return (
-		<section className="dot-edge-top relative bg-card" aria-label="Credra in numbers">
+		<section className="bg-card" aria-label="Credra in numbers">
 			<div className="mx-auto max-w-[1200px] px-5 pb-8 pt-10 md:px-8 md:pb-9 md:pt-12">
-				<div className="grid grid-cols-2 gap-y-7 md:grid-cols-4">
-					{(facts?.length ? facts : [0, 1, 2, 3].map(() => null)).map((f, i) => (
-						<div key={i} className="animate-popin flex flex-col items-center text-center" style={{ animationDelay: `${i * 60}ms` }}>
+				<div className="grid gap-y-7 sm:grid-cols-3">
+					{(facts?.length ? facts : [0, 1, 2].map(() => null)).map((f, i) => (
+						<div key={i} className="flex flex-col items-center text-center">
 							{f ? (
 								<>
 									<p className="num-display text-[32px] leading-[1.15] text-ink md:text-[40px] md:leading-[48px] xl:text-[52px] xl:leading-[60px]">{f.v}</p>
@@ -213,7 +205,7 @@ export function StatsBand() {
 					))}
 				</div>
 				<p className="mt-6 text-center text-[12px] leading-5 text-ink-3">
-					{failed ? 'Figures are unavailable right now. ' : 'Live testnet figures, no real funds. '}
+					{failed ? 'Figures are unavailable right now. ' : 'From our own testnet runs, no real funds or customers. '}
 					<a className="text-accent" href={`${EXPLORER}/address/0x3025FDea4Aa3A96deC46451b7Eec2e83188307B6`} target="_blank" rel="noreferrer">Check them onchain <span aria-hidden>{'\u2197'}</span></a>
 				</p>
 			</div>

@@ -23,7 +23,7 @@ function Field({ k, v, delay = 0 }: { k: string; v: string; delay?: number }) {
 function Shell({ title, children }: { title: string; children: React.ReactNode }) {
 	return (
 		<div className="animate-popin w-full max-w-[460px] rounded-card border border-hair bg-card p-5 shadow-[0_20px_50px_-28px_rgba(18,17,15,0.4)]">
-			<p className="label mb-3">{title}</p>
+			<p className="font-mono text-[12px] text-ink-3 mb-3">{title}</p>
 			{children}
 		</div>
 	)
@@ -93,8 +93,8 @@ function Fund() {
 			<div className="animate-popin relative mt-4 h-[104px] overflow-hidden rounded-[12px] bg-pine p-4 text-white" style={{ animationDelay: '600ms' }}>
 				<div className="linegrid absolute inset-0 opacity-60" />
 				<div className="relative flex h-full flex-col justify-between">
-					<div className="flex justify-between"><span className="text-[14px] font-semibold">credra</span><span className="font-mono text-[10px] text-white/60">CRDR · ERC-721</span></div>
-					<div><p className="font-mono text-[10px] uppercase text-white/60">Receivable minted to investor</p><p className="font-mono text-[15px]">50,000.00 USDT due 30 Nov</p></div>
+					<div className="flex justify-between"><span className="text-[14px] font-medium">credra</span><span className="font-mono text-[11px] text-white/60">CRDR · ERC-721</span></div>
+					<div><p className="font-mono text-[11px] text-white/60">Receivable minted to investor</p><p className="font-mono text-[15px]">50,000.00 USDT due 30 Nov</p></div>
 				</div>
 			</div>
 		</Shell>
@@ -145,16 +145,16 @@ export function Process() {
 									<button
 										onClick={() => setActive(i)}
 										aria-current={on ? 'step' : undefined}
-										className={`relative w-full overflow-hidden rounded-card border p-5 text-left transition-all duration-300 ${on ? 'border-hair bg-canvas' : 'border-transparent hover:bg-canvas/60'}`}
+										className={`relative w-full overflow-hidden rounded-card border p-5 text-left transition-[color,background-color,border-color,box-shadow,opacity,translate,scale] duration-300 ${on ? 'border-hair bg-canvas' : 'border-transparent hover:bg-canvas/60'}`}
 									>
 										<div className="flex items-center gap-4">
 											<span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-ctl font-mono text-[13px] font-medium transition-colors ${on ? 'bg-pine text-white' : 'bg-inset text-ink-3'}`}>{String(i + 1).padStart(2, '0')}</span>
 											<div className="flex-1">
 												<div className="flex items-baseline justify-between gap-3">
-													<h3 className={`text-[18px] font-semibold tracking-[-0.01em] ${on ? 'text-ink' : 'text-ink-2'}`}>{s.title}</h3>
-													<span className="font-mono text-[11px] uppercase tracking-[0.05em] text-ink-3">{s.who}</span>
+													<h3 className={`text-[18px] font-medium tracking-[-0.01em] ${on ? 'text-ink' : 'text-ink-2'}`}>{s.title}</h3>
+													<span className="font-mono text-[11px] text-ink-3">{s.who}</span>
 												</div>
-												<div className={`grid transition-all duration-300 ${on ? 'mt-2 grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}>
+												<div className={`grid transition-[color,background-color,border-color,box-shadow,opacity,translate,scale] duration-300 ${on ? 'mt-2 grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}>
 													<p className="overflow-hidden text-[14px] leading-[1.6] text-ink-2">{s.desc}</p>
 												</div>
 											</div>

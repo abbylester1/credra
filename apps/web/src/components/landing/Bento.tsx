@@ -13,14 +13,14 @@ function Card({ href, title, rest, className = '', children }: { href: string; t
 	return (
 		<article className={`group relative flex flex-col overflow-hidden rounded-[20px] border border-hair bg-inset transition-shadow duration-300 hover:shadow-[0_18px_40px_-24px_rgba(18,17,15,0.35)] ${className}`}>
 			<div className="flex items-start justify-between gap-4 p-7 pb-0">
-				<h3 className="max-w-[360px] text-[22px] font-semibold leading-[1.2] tracking-[-0.02em] text-ink md:text-[24px]">
+				<h3 className="max-w-[360px] text-[22px] font-medium leading-[1.2] tracking-[-0.02em] text-ink md:text-[24px]">
 					{title} {rest}
 				</h3>
 				<a
 					href={href}
 					{...(external ? { target: '_blank', rel: 'noreferrer' } : {})}
 					aria-label={`${title}: learn more`}
-					className="flex h-9 w-9 shrink-0 items-center justify-center rounded-ctl border border-hair bg-card text-ink transition-all duration-300 group-hover:border-pine group-hover:bg-pine group-hover:text-white"
+					className="flex h-9 w-9 shrink-0 items-center justify-center rounded-ctl border border-hair bg-card text-ink transition-[color,background-color,border-color,box-shadow,opacity,translate,scale] duration-300 group-hover:border-pine group-hover:bg-pine group-hover:text-white"
 				>
 					<ExternalArrow />
 				</a>
@@ -44,7 +44,7 @@ function VerifyIllustration() {
 		<div ref={ref} className="absolute inset-x-7 top-0 rounded-t-[14px] border border-b-0 border-hair bg-card p-5 shadow-[0_-8px_30px_-20px_rgba(18,17,15,0.3)]">
 			<div className="mb-3 flex items-center justify-between">
 				<div>
-					<p className="label">Verification</p>
+					<p className="font-mono text-[12px] text-ink-3">Verification</p>
 					<p className="font-mono text-[12px] text-ink-2">INV-1001 · demo values</p>
 				</div>
 				<span className="h-6"><Chip tone={n > ROWS.length ? 'accent' : 'review'}>{n > ROWS.length ? 'Eligible' : 'Checking'}</Chip></span>
@@ -67,7 +67,7 @@ function DuplicateIllustration() {
 	const [ref, n] = useSteps(3, 900)
 	return (
 		<div ref={ref} className="absolute inset-x-7 top-0 space-y-3">
-			<div className={`rounded-card border border-hair bg-card p-4 transition-all duration-500 ${n >= 1 ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-0'}`}>
+			<div className={`rounded-card border border-hair bg-card p-4 transition-[color,background-color,border-color,box-shadow,opacity,translate,scale] duration-500 ${n >= 1 ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-0'}`}>
 				<div className="flex items-center justify-between">
 					<span className="font-mono text-[12px] text-ink">INV-1001 · Acme Corp</span>
 					<Chip tone="accent">Registered</Chip>
@@ -140,7 +140,7 @@ function AuditIllustration() {
 	return (
 		<div ref={ref} className="absolute inset-x-7 top-0 rounded-card border border-hair bg-card p-4">
 			{items.map(([s, who, tx, tone], i) => (
-				<div key={s} className={`flex items-center justify-between gap-3 border-b border-hair py-2 transition-all duration-500 last:border-0 ${i < n ? 'translate-x-0 opacity-100' : '-translate-x-2 opacity-0'}`}>
+				<div key={s} className={`flex items-center justify-between gap-3 border-b border-hair py-2 transition-[color,background-color,border-color,box-shadow,opacity,translate,scale] duration-500 last:border-0 ${i < n ? 'translate-x-0 opacity-100' : '-translate-x-2 opacity-0'}`}>
 					<div className="flex items-center gap-2.5"><Chip tone={tone}>{s}</Chip><span className="text-[12px] text-ink-3">{who}</span></div>
 					{tx ? <a href={`${EXPLORER}/tx/${i === 2 ? TX.fund : TX.repay}`} target="_blank" rel="noreferrer" className="font-mono text-[11px] text-accent hover:underline">{tx} ↗</a> : <span className="font-mono text-[11px] text-ink-3">onchain</span>}
 				</div>
@@ -162,7 +162,7 @@ function FailSafeIllustration() {
 		<div ref={ref} className="absolute inset-x-7 top-0 rounded-card bg-ink p-4 font-mono text-[11px] text-white/80">
 			<div className="mb-2 flex gap-1.5"><span className="h-2 w-2 rounded-full bg-white/20" /><span className="h-2 w-2 rounded-full bg-white/20" /><span className="h-2 w-2 rounded-full bg-white/20" /></div>
 			{lines.map(([k, v, c], i) => (
-				<p key={k} className={`py-0.5 transition-all duration-500 ${i < n ? 'opacity-100' : 'opacity-0'}`}>
+				<p key={k} className={`py-0.5 transition-[color,background-color,border-color,box-shadow,opacity,translate,scale] duration-500 ${i < n ? 'opacity-100' : 'opacity-0'}`}>
 					<span className="mr-2 text-white/40">{k.padEnd(7, ' ')}</span>
 					<span className={i === 2 ? 'text-[#F4C77A]' : i === 3 ? 'text-[#7FE0C8]' : c === 'text-ink-2' ? 'text-white/80' : ''}>{v}</span>
 				</p>

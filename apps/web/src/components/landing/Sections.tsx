@@ -49,7 +49,7 @@ function Row({ id, eyebrow, lead, rest, body, bullets, flip, children }: { id?: 
 			<div id={id} className="scroll-mt-[96px] grid items-center gap-10 md:grid-cols-2 md:gap-16">
 				<div className={flip ? 'md:order-2' : ''}>
 					<Eyebrow>{eyebrow}</Eyebrow>
-					<h2 className="text-[30px] font-semibold leading-[1.1] tracking-[-0.025em] text-ink md:text-[40px]">{lead} <span className="text-ink-3">{rest}</span></h2>
+					<h2 className="text-[30px] font-medium leading-[1.1] tracking-[-0.025em] text-ink md:text-[40px]">{lead} <span className="text-ink-3">{rest}</span></h2>
 					<p className="mt-4 max-w-[480px] text-[16px] leading-[1.6] text-ink-2">{body}</p>
 					{bullets && (
 						<ul className="mt-6 space-y-2.5">
@@ -86,7 +86,7 @@ function VerificationRecord() {
 						<span className="absolute inset-0 flex items-center justify-center font-mono text-[13px] font-medium text-ink">{Math.round(pct * passed)}/{passed}</span>
 					</div>
 					<div>
-						<p className="text-[15px] font-semibold text-ink">Verification record</p>
+						<p className="text-[15px] font-medium text-ink">Verification record</p>
 						<p className="font-mono text-[12px] text-ink-3">INV-1001 · Acme Corp</p>
 					</div>
 				</div>
@@ -105,7 +105,7 @@ function VerificationRecord() {
 				)
 			})}
 			<div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 px-5 py-4 font-mono text-[12px] text-ink-2">
-				<span className="rounded-chip border border-dashed border-s-review px-1.5 text-[10px] uppercase text-s-review">Simulated</span>
+				<span className="rounded-chip border border-dashed border-s-review px-1.5 text-[11px] text-s-review">Simulated</span>
 				<span>Verifier wallet</span>
 				<a href={`${EXPLORER}/tx/${TX.role}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-accent hover:underline">tx {short(TX.role)} <ExternalArrow /></a>
 			</div>
@@ -140,8 +140,8 @@ function Economics() {
 	return (
 		<div className="rounded-win border border-hair bg-card p-5 md:p-6">
 			<div className="flex items-center justify-between">
-				<p className="text-[15px] font-semibold text-ink">Financing terms</p>
-				<span className="rounded-chip bg-inset px-2 py-0.5 text-[10px] font-medium uppercase tracking-[0.04em] text-ink-3">Demo</span>
+				<p className="text-[15px] font-medium text-ink">Financing terms</p>
+				<span className="rounded-chip bg-inset px-2 py-0.5 text-[11px] font-medium text-ink-3">Demo</span>
 			</div>
 			<div className="mt-5 grid gap-4">
 				<div className="flex gap-1.5">{[5000, 50000, 250000].map((v) => <button key={v} type="button" onClick={() => setAmount(v)} className={`rounded-chip px-2.5 py-1 text-[12px] font-medium transition-colors ${amount === v ? 'bg-ink text-white' : 'bg-inset text-ink-2 hover:text-ink'}`}>{v >= 1000 ? `${v / 1000}k` : v}</button>)}</div>
@@ -193,13 +193,13 @@ function Timeline() {
 	]
 	return (
 		<div ref={ref} className="rounded-card border border-hair bg-card p-5 shadow-[0_20px_50px_-30px_rgba(18,17,15,0.4)] md:p-6">
-			<div className="mb-4 flex items-center justify-between"><p className="text-[15px] font-semibold text-ink">Invoice timeline</p><Chip tone="repaid">Repaid</Chip></div>
+			<div className="mb-4 flex items-center justify-between"><p className="text-[15px] font-medium text-ink">Invoice timeline</p><Chip tone="repaid">Repaid</Chip></div>
 			<ol>
 				{ev.map(([s, who, d, tone, tx], i) => (
 					<li key={s} className="relative flex gap-4 pb-6 last:pb-0">
 						{i < ev.length - 1 && <span className="absolute left-[7px] top-4 h-full w-px bg-hair"><span className="block w-full origin-top bg-verified transition-transform ease-out" style={{ height: '100%', transform: seen ? 'scaleY(1)' : 'scaleY(0)', transitionDuration: '700ms', transitionDelay: `${i * 600}ms` }} /></span>}
-						<span className={`relative z-10 mt-1 h-[15px] w-[15px] shrink-0 rounded-full border-2 border-card transition-all duration-500 ${seen ? 'scale-100 bg-verified' : 'scale-50 bg-hair'}`} style={{ transitionDelay: `${i * 600}ms` }} />
-						<div className={`flex-1 transition-all duration-500 ${seen ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-0'}`} style={{ transitionDelay: `${i * 600}ms` }}>
+						<span className={`relative z-10 mt-1 h-[15px] w-[15px] shrink-0 rounded-full border-2 border-card transition-[color,background-color,border-color,box-shadow,opacity,translate,scale] duration-500 ${seen ? 'scale-100 bg-verified' : 'scale-50 bg-hair'}`} style={{ transitionDelay: `${i * 600}ms` }} />
+						<div className={`flex-1 transition-[color,background-color,border-color,box-shadow,opacity,translate,scale] duration-500 ${seen ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-0'}`} style={{ transitionDelay: `${i * 600}ms` }}>
 							<div className="flex flex-wrap items-center gap-2"><Chip tone={tone}>{s}</Chip><span className="text-[12px] text-ink-3">{who}</span></div>
 							<p className="mt-1.5 text-[13px] text-ink-2">{d}</p>
 							{tx && <a href={`${EXPLORER}/tx/${tx}`} target="_blank" rel="noreferrer" className="mt-1 inline-flex items-center gap-1 font-mono text-[11px] text-accent hover:underline">tx {short(tx)} <ExternalArrow /></a>}
@@ -237,22 +237,22 @@ export function Showcase() {
 /* ─────────── Audience cards ─────────── */
 export function Audiences() {
 	const cards = [
-		{ id: 'businesses', eyebrow: 'For businesses', title: 'Get paid before', rest: 'the buyer pays.', body: 'Submit, get verified, receive USDT before the due date.', cta: 'Submit an invoice', primary: true, tint: 'bg-s-repaid-soft', steps: ['Connect a wallet', 'Submit invoice and document', 'Receive USDT'] },
-		{ id: 'investors-cta', eyebrow: 'For investors', title: 'Fund verified', rest: 'receivables in USDT.', body: 'Fund eligible invoices and track repayment onchain.', cta: 'Browse invoices', primary: false, tint: 'bg-s-funded-soft', steps: ['Get allowlisted', 'Fund an eligible invoice', 'Receive repayment'] },
+		{ id: 'businesses', eyebrow: 'For businesses', title: 'Get paid before', rest: 'the buyer pays.', body: 'Submit, get verified, receive USDT before the due date.', cta: 'Submit an invoice', primary: true, steps: ['Connect a wallet', 'Submit invoice and document', 'Receive USDT'] },
+		{ id: 'investors-cta', eyebrow: 'For investors', title: 'Fund verified', rest: 'receivables in USDT.', body: 'Fund eligible invoices and track repayment onchain.', cta: 'Browse invoices', primary: false, steps: ['Get allowlisted', 'Fund an eligible invoice', 'Receive repayment'] },
 	]
 	return (
-		<section className="bg-pine-wash py-[72px] md:py-[104px]">
+		<section className="py-[72px] md:py-[104px]">
 			<div className="mx-auto grid max-w-[1200px] items-start gap-5 px-5 md:grid-cols-2 md:px-8">
 				{cards.map((c, i) => (
 					<Reveal key={c.id} delay={i * 100}>
-						<div id={c.id} className={`scroll-mt-[96px] flex flex-col rounded-[20px] border border-hair/60 ${c.tint} p-7 md:p-9`}>
+						<div id={c.id} className={`scroll-mt-[96px] flex flex-col rounded-[20px] border border-hair bg-card p-7 md:p-9`}>
 							<Eyebrow>{c.eyebrow}</Eyebrow>
-							<h3 className="mt-1 text-[24px] font-semibold leading-[1.15] tracking-[-0.02em] text-ink md:text-[28px]">{c.title} <span className="text-ink-3">{c.rest}</span></h3>
+							<h3 className="mt-1 text-[24px] font-medium leading-[1.15] tracking-[-0.02em] text-ink md:text-[28px]">{c.title} <span className="text-ink-3">{c.rest}</span></h3>
 							<p className="mt-2.5 max-w-[420px] text-[15px] leading-[1.55] text-ink-2">{c.body}</p>
 							<p className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-ink/10 pt-4 text-[13px] text-ink-3">
 								{c.steps.map((s, j) => <span key={s} className="flex items-center gap-2">{j > 0 && <span aria-hidden className="text-ink/25">·</span>}{s}</span>)}
 							</p>
-							<Link href="/app" className={`mt-6 inline-flex h-11 w-full items-center justify-center rounded-ctl text-[14px] font-semibold transition-colors sm:w-auto sm:self-start sm:px-6 ${c.primary ? 'bg-pine text-white hover:bg-pine-hover' : 'bg-card text-ink ring-1 ring-ink/10 hover:bg-card/70'}`}>{c.cta}</Link>
+							<Link href="/app" className={`mt-6 inline-flex h-11 w-full items-center justify-center rounded-ctl text-[14px] font-medium transition-colors sm:w-auto sm:self-start sm:px-6 ${c.primary ? 'bg-pine text-white hover:bg-pine-hover' : 'bg-card text-ink ring-1 ring-ink/10 hover:bg-card/70'}`}>{c.cta}</Link>
 						</div>
 					</Reveal>
 				))}
@@ -263,11 +263,12 @@ export function Audiences() {
 
 /* ─────────── Trust ─────────── */
 export function Trust() {
+	const repo = 'https://github.com/abbylester1/credra'
 	const items = [
-		{ t: 'Document fingerprints', d: 'A keccak256 hash locks the document. Reuse is rejected.', icon: 'M6 3h6l4 4v10H6zM12 3v4h4' },
-		{ t: 'CRE verification', d: 'Chainlink CRE checks the record against an external source.', icon: 'M10 2l7 4v8l-7 4-7-4V6z' },
-		{ t: 'Source-verified contracts', d: 'Contracts enforce duplicate rejection and direct settlement.', icon: 'M5 10l3 3 7-7' },
-		{ t: 'Provenance on every action', d: 'Every status change shows who, when and a tx link.', icon: 'M10 4a3 3 0 100 6 3 3 0 000-6zM4 17c0-3 3-5 6-5s6 2 6 5' },
+		{ t: 'Document fingerprints', d: 'A keccak256 hash locks the document. Reuse is rejected.', proof: 'Registry source', href: `${repo}/blob/main/contracts/src/InvoiceRegistry.sol` },
+		{ t: 'CRE verification', d: 'Chainlink CRE checks the record against an external source, in simulation.', proof: 'Simulation logs', href: `${repo}/tree/main/evidence` },
+		{ t: 'Source-verified contracts', d: 'Contracts enforce duplicate rejection and direct settlement.', proof: 'Explorer', href: `${EXPLORER}/address/0x3025FDea4Aa3A96deC46451b7Eec2e83188307B6` },
+		{ t: 'Provenance on every action', d: 'Every status change shows who, when and a tx link.', proof: 'Example transaction', href: `${EXPLORER}/tx/${TX.repay}` },
 	]
 	return (
 		<section id="trust" className="scroll-mt-[72px] border-y border-hair bg-card py-[72px] md:py-[104px]">
@@ -275,19 +276,17 @@ export function Trust() {
 				<Reveal>
 					<Eyebrow>Trust and verification</Eyebrow>
 					<Heading lead="Trust backed by" rest="evidence, not promises." className="max-w-[720px]" />
-					<p className="mb-12 mt-5 max-w-[480px] text-[17px] leading-[1.55] text-ink-2">Inspectable end to end. Simulated parts are labelled.</p>
+					<p className="mb-10 mt-5 max-w-[480px] text-[16px] leading-[1.55] text-ink-2">Inspectable end to end. Simulated parts are labelled.</p>
 				</Reveal>
-				<div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-					{items.map((t, i) => (
-						<Reveal key={t.t} delay={i * 80}>
-							<div className="group h-full rounded-card border border-hair bg-canvas p-6 transition-all duration-300 hover:-translate-y-1 hover:bg-card hover:shadow-[0_18px_40px_-24px_rgba(18,17,15,0.3)]">
-								<span className="mb-5 flex h-10 w-10 items-center justify-center rounded-ctl bg-accent-soft text-accent transition-colors group-hover:bg-pine group-hover:text-white"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d={t.icon} /></svg></span>
-								<h3 className="text-[16px] font-semibold text-ink">{t.t}</h3>
-								<p className="mt-2 text-[14px] leading-[1.6] text-ink-2">{t.d}</p>
-							</div>
-						</Reveal>
+				<ul className="border-t border-hair">
+					{items.map((t) => (
+						<li key={t.t} className="grid items-baseline gap-x-6 gap-y-1 border-b border-hair py-5 md:grid-cols-[260px_1fr_200px]">
+							<h3 className="flex items-center gap-2.5 text-[16px] font-medium text-ink"><Tick on />{t.t}</h3>
+							<p className="text-[14px] leading-[1.6] text-ink-2">{t.d}</p>
+							<a href={t.href} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[14px] text-accent md:justify-self-end">{t.proof} <ExternalArrow /></a>
+						</li>
 					))}
-				</div>
+				</ul>
 			</div>
 		</section>
 	)
@@ -301,10 +300,10 @@ export function CtaBanner() {
 				<div className="relative mx-auto max-w-[1200px] overflow-hidden rounded-[24px] bg-pine px-6 py-12 text-center md:px-16 md:py-16">
 					<div className="linegrid absolute inset-0 opacity-70 [mask-image:radial-gradient(ellipse_at_center,#000_30%,transparent_75%)]" />
 					<div className="relative">
-						<h2 className="mx-auto max-w-[720px] text-[32px] font-semibold leading-[1.06] tracking-[-0.03em] text-white md:text-[48px]">Invoice financing <span className="text-white/55">you can verify.</span></h2>
+						<h2 className="mx-auto max-w-[720px] text-[32px] font-medium leading-[1.06] tracking-[-0.03em] text-white md:text-[48px]">Invoice financing <span className="text-white/55">you can verify.</span></h2>
 						<p className="mx-auto mt-3 max-w-[420px] text-[15px] leading-[1.6] text-white/70">Submit, verify, fund, settle. All onchain.</p>
 						<div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
-							<Link href="/app" className="group inline-flex h-12 items-center gap-2 rounded-ctl bg-white px-6 text-[14px] font-semibold text-pine transition-colors hover:bg-white/90">Launch app <span className="transition-transform group-hover:translate-x-0.5" aria-hidden>→</span></Link>
+							<Link href="/app" className="group inline-flex h-12 items-center gap-2 rounded-ctl bg-white px-6 text-[14px] font-medium text-pine transition-colors hover:bg-white/90">Launch app <span className="transition-transform group-hover:translate-x-0.5" aria-hidden>→</span></Link>
 							<a href="https://github.com/abbylester1/credra" target="_blank" rel="noreferrer" className="inline-flex h-12 items-center gap-1.5 rounded-ctl border border-white/25 px-6 text-[14px] font-medium text-white transition-colors hover:bg-white/10">View on GitHub <ExternalArrow /></a>
 						</div>
 					</div>
