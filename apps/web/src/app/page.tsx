@@ -143,9 +143,8 @@ function Footer() {
 						</div>
 					</div>
 					<div>
-						<p className="text-[12px] font-mono text-ink-3 mb-3">Built at</p>
+						<p className="text-[12px] font-mono text-ink-3 mb-3">Built on</p>
 						<div className="space-y-2">
-							<p className="text-[14px] text-ink-2">ETHGlobal Mumbai 2026</p>
 							<p className="text-[14px] text-ink-2">Whitechain · Chainlink CRE</p>
 						</div>
 					</div>
