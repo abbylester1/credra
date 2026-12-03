@@ -176,7 +176,7 @@ export function Bento() {
 	return (
 		<section id="approach" className="scroll-mt-[72px] py-[72px] md:py-[104px]">
 			<div className="mx-auto max-w-[1200px] px-5 md:px-8">
-				<Reveal>
+				<Reveal blur>
 					<Eyebrow>Approach</Eyebrow>
 					<Heading lead="Evidence first." rest="Checked, then recorded." className="max-w-[760px]" />
 					<p className="mb-12 mt-5 max-w-[480px] text-[17px] leading-[1.55] text-ink-2">Rules live in code, not policy. Demo values shown; Funded and Repaid links are real.</p>

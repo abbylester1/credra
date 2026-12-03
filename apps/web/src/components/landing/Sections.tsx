@@ -15,7 +15,7 @@ export function Stats() {
 	return (
 		<section className="bg-canvas py-10 md:py-12">
 			<div className="mx-auto max-w-[1200px] px-5 md:px-8">
-				<Reveal>
+				<Reveal blur>
 					<Eyebrow>Proof</Eyebrow>
 					<Heading lead="Check it yourself." rest="Every claim links out." className="max-w-[900px] !text-[24px] md:!text-[30px]" />
 				</Reveal>
@@ -273,7 +273,7 @@ export function Trust() {
 	return (
 		<section id="trust" className="scroll-mt-[72px] border-y border-hair bg-card py-[72px] md:py-[104px]">
 			<div className="mx-auto max-w-[1200px] px-5 md:px-8">
-				<Reveal>
+				<Reveal blur>
 					<Eyebrow>Trust and verification</Eyebrow>
 					<Heading lead="Trust backed by" rest="evidence, not promises." className="max-w-[720px]" />
 					<p className="mb-10 mt-5 max-w-[480px] text-[16px] leading-[1.55] text-ink-2">Inspectable end to end. Simulated parts are labelled.</p>

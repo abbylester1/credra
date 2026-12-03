@@ -131,7 +131,7 @@ export function Process() {
 	return (
 		<section id="process" className="scroll-mt-[72px] bg-card py-[72px] md:py-[104px]">
 			<div className="mx-auto max-w-[1200px] px-5 md:px-8">
-				<Reveal>
+				<Reveal blur>
 					<Eyebrow>How it works</Eyebrow>
 					<Heading lead="From invoice to settlement" rest="in five steps." className="max-w-[760px]" />
 					<p className="mb-12 mt-5 max-w-[480px] text-[17px] leading-[1.55] text-ink-2">Every step is a transaction you can open on the explorer.</p>

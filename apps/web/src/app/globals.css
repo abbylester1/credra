@@ -2,7 +2,7 @@
 
 /* Credra tokens: single source, mirrors /DESIGN.md. Add a token there first. */
 @theme {
-	--color-canvas: #F6F5F2;
+	--color-canvas: #F4F3EF;
 	--color-card: #FFFFFF;
 	--color-inset: #EFEDE9;
 	--color-hair: #E2DFDA;
@@ -20,6 +20,7 @@
 	/* Pine-derived tints: a quiet ambient wash for section backgrounds, a stronger tint for small accents. */
 	--color-pine-wash: #EEF3F1;
 	--color-pine-tint: #DDE8E4;
+	--color-mint: #8FD3C7;
 
 	--color-s-neutral: #66625B;
 	--color-s-neutral-soft: #EFEDE9;
@@ -34,9 +35,9 @@
 	--color-s-default: #7A1F2B;
 	--color-s-default-soft: #F3E1E4;
 
-	--radius-chip: 6px;
-	--radius-ctl: 8px;
-	--radius-card: 12px;
+	--radius-chip: 10px;
+	--radius-ctl: 10px;
+	--radius-card: 20px;
 	--radius-win: 16px;
 
 	--font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
@@ -96,6 +97,7 @@ body {
 @keyframes flow { to { stroke-dashoffset: -28; } }
 @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
 @keyframes fillbar { from { transform: scaleX(0); } }
+@keyframes blurin { from { opacity: 0; filter: blur(8px); } }
 @keyframes shimmer { to { background-position: -200% 0; } }
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes blink { 50% { opacity: 0; } }
@@ -110,7 +112,7 @@ body {
 .animate-shake { animation: shake 0.4s ease-in-out both; }
 .animate-fillbar { transform-origin: left; animation: fillbar 1s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 .animate-spin-fast { animation: spin 0.7s linear infinite; }
-.skeleton { border-radius: 8px; background: linear-gradient(90deg, var(--color-inset) 25%, #F6F8F5 50%, var(--color-inset) 75%); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; }
+.skeleton { border-radius: 10px; background: linear-gradient(90deg, var(--color-inset) 25%, #F4F6F3 50%, var(--color-inset) 75%); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; }
 .animate-blink { animation: blink 1s steps(1) infinite; }
 .pause-on-hover:hover .animate-marquee { animation-play-state: paused; }
 

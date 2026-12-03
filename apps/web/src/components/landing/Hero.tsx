@@ -23,7 +23,7 @@ function AppWindow() {
 
 	return (
 		<div className="relative">
-			<div className="overflow-hidden rounded-[14px] border border-hair bg-card shadow-[0_24px_60px_-24px_rgba(18,17,15,0.35)]">
+			<div className="overflow-hidden rounded-card border border-hair bg-card shadow-[0_24px_60px_-24px_rgba(18,17,15,0.35)]">
 				{/* window chrome */}
 				<div className="flex items-center gap-2 border-b border-hair bg-canvas px-4 py-2.5">
 					<span className="h-2.5 w-2.5 rounded-full bg-hair" /><span className="h-2.5 w-2.5 rounded-full bg-hair" /><span className="h-2.5 w-2.5 rounded-full bg-hair" />

@@ -22,14 +22,13 @@ export function useInView<T extends Element>(threshold = 0.2) {
 	return [ref, seen] as const
 }
 
-export function Reveal({ children, className = '', delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
-	// Fast and short so a section is never seen half-faded mid-scroll.
+export function Reveal({ children, className = '', delay = 0, blur = false }: { children: React.ReactNode; className?: string; delay?: number; blur?: boolean }) {
 	const [ref, seen] = useInView<HTMLDivElement>(0.01)
 	return (
 		<div
 			ref={ref}
-			style={{ transitionDelay: `${Math.min(delay, 60)}ms` }}
-			className={`transition-[opacity,transform] duration-200 ease-out ${seen ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-0'} ${className}`}
+			style={{ transitionDelay: `${Math.min(delay, 500)}ms` }}
+			className={`transition-[opacity,transform,filter] ease-[cubic-bezier(0.16,1,0.3,1)] ${blur ? 'duration-300' : 'duration-500'} ${seen ? 'translate-y-0 opacity-100 blur-0' : `${blur ? 'translate-y-1 blur-[6px]' : 'translate-y-6'} opacity-0`} ${className}`}
 		>
 			{children}
 		</div>
@@ -68,7 +67,7 @@ export function CountUp({ to, className = '' }: { to: number; className?: string
 /* ─── type ─── */
 
 export function Eyebrow({ children }: { children: React.ReactNode }) {
-	return <p className="mb-3 font-mono text-[12px] text-ink-3">{children}</p>
+	return <p className="mb-3 font-mono text-[12px] text-verified">{children}</p>
 }
 
 /** Section heading, single tone. The two-tone device is reserved for the hero. */
@@ -118,8 +117,8 @@ export function Chip({ tone, children }: { tone: 'accent' | 'review' | 'reject' 
 		neutral: 'bg-s-neutral-soft text-s-neutral',
 	}[tone]
 	return (
-		<span className={`inline-flex items-center gap-1.5 rounded-chip px-2 py-0.5 text-[11px] font-medium ${t}`}>
-			<span className="h-1.5 w-1.5 bg-current" />
+		<span className={`inline-flex items-center gap-1.5 rounded-chip px-2.5 py-1 text-[11px] font-medium ${t}`}>
+			<span className="h-1.5 w-1.5 rounded-full bg-current" />
 			{children}
 		</span>
 	)
