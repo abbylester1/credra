@@ -19,6 +19,7 @@ function Logo({ size = 'default' }: { size?: 'default' | 'small' }) {
 			width={Math.round(h * 3.5)}
 			height={h}
 			className="object-contain"
+				style={{ height: 'auto' }}
 			priority
 		/>
 	)
