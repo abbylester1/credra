@@ -103,3 +103,21 @@ Second run (2–3% discounts over 30–75 days, live in the marketplace):
 | BE-63OQ7D | 30,000 / 29,100 | [0x9914648b…7c6b](https://explorer.testnet.whitechain.io/tx/0x9914648befcf8f1eac0b86a95989abccb1e15228c75214de7f73821c15a47c6b) | Manual review |
 
 `BE-63OQ7D` went to manual review under the simulated risk model, so it is not listed until an operator decides. Testnet only, no real funds.
+
+## RWA demo run (2026-12-03): transfer between allowlisted investors, repayment to the new holder
+
+Invoice `RWA-DEMO-1`, 10 USDT face, 9.80 USDT advance, official USDT. Script: `scripts/rwa-demo.sh`. Dry runs (`cast call`, no state change) show `DuplicateInvoice` and `NotAllowlisted`.
+
+- submitInvoice: [0x2ab823a7ca323fff4416e02bd9b09541cf0d218267a04374b771298eed69af9e](https://explorer.testnet.whitechain.io/tx/0x2ab823a7ca323fff4416e02bd9b09541cf0d218267a04374b771298eed69af9e)
+- dry run: same invoice again, reverts: DuplicateInvoice
+- recordVerification ELIGIBLE: [0xf24f398de6ebeb84581616e6e715281329317b62452ee50428575f4cc48018aa](https://explorer.testnet.whitechain.io/tx/0xf24f398de6ebeb84581616e6e715281329317b62452ee50428575f4cc48018aa)
+- allowlist.add(InvestorB): [0x8a10e27c9168877324cfe343e2e3aa39a15f87477a74b28662614aecd8fbfc7c](https://explorer.testnet.whitechain.io/tx/0x8a10e27c9168877324cfe343e2e3aa39a15f87477a74b28662614aecd8fbfc7c)
+- USDT approve: [0xa38ca3c70693c62917149343acfdc3f8dee07d8eaa64260e2f6db2e49cfc2fbb](https://explorer.testnet.whitechain.io/tx/0xa38ca3c70693c62917149343acfdc3f8dee07d8eaa64260e2f6db2e49cfc2fbb)
+- fund -> mint CRDR to A: [0x24a4b9d9ec78351a1ca428139547d903cbe602bac160167a1cb0bd32a0f9c473](https://explorer.testnet.whitechain.io/tx/0x24a4b9d9ec78351a1ca428139547d903cbe602bac160167a1cb0bd32a0f9c473)
+- transferFrom(A, B): [0x2bc2e3a3f54000dae20013bc613e5b6e56e02a6f4432b2181c016084757c7ce1](https://explorer.testnet.whitechain.io/tx/0x2bc2e3a3f54000dae20013bc613e5b6e56e02a6f4432b2181c016084757c7ce1)
+- dry run: B -> non-allowlisted wallet, reverts: NotAllowlisted(0x000000000000000000000000000000000000dEaD)
+- discount top-up to payer: [0xeb0bf61f7b284935dd52d63fd72a2cdc8831eac88535a1b15844d1e759ce94c4](https://explorer.testnet.whitechain.io/tx/0xeb0bf61f7b284935dd52d63fd72a2cdc8831eac88535a1b15844d1e759ce94c4)
+- USDT approve: [0xe52b04ff5a41e76adef2a0b554805d3c500ed3af28f17700e5f7a55e432de6c2](https://explorer.testnet.whitechain.io/tx/0xe52b04ff5a41e76adef2a0b554805d3c500ed3af28f17700e5f7a55e432de6c2)
+- repay -> paid to holder B: [0xc46713c15698b91d876fb132ccebf96304524fdbda0bcacd69d0e46f4664a801](https://explorer.testnet.whitechain.io/tx/0xc46713c15698b91d876fb132ccebf96304524fdbda0bcacd69d0e46f4664a801)
+
+Result: Investor B received 10.00 USDT; finance contract USDT balance 0.00; status Repaid.
